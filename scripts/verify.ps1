@@ -27,6 +27,13 @@ if (-not $DarnitRef) {
     }
 }
 
+Write-Host "==> Verifying Darnit checkout at $DarnitRef..."
+$ActualHead = (& git -C $DarnitRef rev-parse HEAD).Trim()
+if ($ActualHead -ne $PinnedCommit) {
+    Write-Error "Darnit checkout mismatch at '$DarnitRef': expected $PinnedCommit, got $ActualHead"
+    exit 1
+}
+
 Write-Host "==> Running darnit-testkit-poc verification against $DarnitRef..."
 New-Item -ItemType Directory -Force -Path "$PocRoot\out" | Out-Null
 

@@ -139,8 +139,8 @@ Defined in [darnit-testkit/src/darnit_testkit/__init__.py](darnit-testkit/src/da
 | Suite | Command | Result |
 |---|---|---|
 | Upstream `darnit_testchecks` | `uv run pytest tests/darnit_testchecks/ -q` | 24 passed in 8.89s (exit 0) |
-| POC offline suite | `powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1` | 8 passed in 1.60s (exit 0) |
-| GitHub Actions CI | `.github/workflows/ci.yml` | Not executed on GitHub Actions |
+| POC offline suite | `powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1` | 8 passed in 1.04s (exit 0) |
+| GitHub Actions CI | [.github/workflows/ci.yml](.github/workflows/ci.yml) | Previous run [49553522896](https://github.com/imshubham22apr-gif/darnit-testkit-poc/actions/runs/49553522896) failed before tests due to an invalid `astral-sh/setup-uv` SHA; fixed to `v5.4.2` (`d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86`), **needs a new CI run** after push |
 
 ## 13. Failure Behavior and Troubleshooting
 
