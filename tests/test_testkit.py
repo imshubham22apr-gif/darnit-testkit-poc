@@ -126,6 +126,32 @@ def test_example_plugin_cases_and_emit_report() -> None:
     assert json.loads(report_path.read_text(encoding="utf-8"))["pinned_darnit_ref"] == PINNED_REF
 
 
+def test_unavailable_path_returns_warn() -> None:
+    impl = ExampleSecurityImplementation()
+    missing_repo = POC_ROOT / "examples" / "fixtures" / "does-not-exist"
+    result = impl.check_security_policy(missing_repo)
+    case = CheckTestCase(
+        case_id="ex-unavailable-path",
+        control_id="EX-SEC-01",
+        expected_status=CheckStatus.WARN,
+        expected_source="example-sec",
+    )
+    entry = assert_check_result(result, case)
+    assert entry.passed is True
+
+
+def test_status_mismatch_diagnostic_is_readable() -> None:
+    impl = ExampleSecurityImplementation()
+    result = impl.check_security_policy(FIXTURES_DIR / "fail")
+    case = CheckTestCase(
+        case_id="ex-expect-pass-on-fail",
+        control_id="EX-SEC-01",
+        expected_status=CheckStatus.PASS,
+    )
+    with pytest.raises(AssertionError, match=r"\[ex-expect-pass-on-fail\] Control EX-SEC-01 failed: status mismatch: expected pass, got fail"):
+        assert_check_result(result, case)
+
+
 def test_missing_evidence_is_rejected() -> None:
     bad_result = CheckResult(
         control_id="EX-SEC-01",
