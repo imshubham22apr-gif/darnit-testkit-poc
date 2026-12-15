@@ -41,7 +41,7 @@ $VenvPython = "$DarnitRef\.venv\Scripts\python.exe"
 if (-not (Test-Path $VenvPython)) {
     Push-Location $DarnitRef
     try {
-        uv sync --no-dev | Out-Null
+        uv sync | Out-Null
     } finally {
         Pop-Location
     }
