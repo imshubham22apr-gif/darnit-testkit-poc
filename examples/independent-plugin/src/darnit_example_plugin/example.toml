@@ -1,0 +1,11 @@
+[metadata]
+name = "example-sec"
+display_name = "Example Security Policy"
+version = "0.1.0"
+spec_version = "example-v1"
+
+[controls."EX-SEC-01"]
+name = "Security Policy Present"
+description = "Repository must contain a non-empty SECURITY.md with a contact."
+level = 1
+domain = "VM"

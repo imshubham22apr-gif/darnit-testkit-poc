@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "darnit-example-plugin"
+version = "0.1.0"
+description = "Independent example Darnit compliance plugin (no Baseline dependency)"
+requires-python = ">=3.10"
+dependencies = [
+    "darnit-core>=0.1.0",
+]
+
+[project.entry-points."darnit.implementations"]
+example-sec = "darnit_example_plugin:register"
+
+[project.entry-points."darnit.frameworks"]
+example-sec = "darnit_example_plugin:get_framework_path"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/darnit_example_plugin"]

@@ -1,0 +1,22 @@
+{
+  "research_date": "2026-12-15",
+  "upstream": {
+    "repository": "https://github.com/darnitdevorg/darnit.git",
+    "branch": "main",
+    "commit": "322628525840b6b1940f1aaf731812ff1e459493",
+    "reference_checkout": "C:\\Users\\dhara\\Documents\\Aashish\\darnit-ref"
+  },
+  "runtime": {
+    "os": "Windows",
+    "python_system": "3.11.9",
+    "python_uv_venv": "3.12.14",
+    "uv": "0.12.7",
+    "git": "2.51.0.windows.1"
+  },
+  "upstream_baseline_test": {
+    "command": "uv run pytest tests/darnit_testchecks/ -q",
+    "exit_code": 0,
+    "passed": 24,
+    "elapsed_seconds": 8.89
+  }
+}

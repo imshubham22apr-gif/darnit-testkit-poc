@@ -1,0 +1,44 @@
+{
+  "pinned_darnit_ref": "322628525840b6b1940f1aaf731812ff1e459493",
+  "note": "Contract demonstration only; not a statistical reliability estimate.",
+  "total_cases": 4,
+  "passed_cases": 4,
+  "cases": [
+    {
+      "case_id": "ex-pass",
+      "control_id": "EX-SEC-01",
+      "expected_status": "pass",
+      "actual_status": "pass",
+      "passed": true,
+      "evidence_summary": "file=SECURITY.md; contact_found=true",
+      "failure_reason": null
+    },
+    {
+      "case_id": "ex-fail",
+      "control_id": "EX-SEC-01",
+      "expected_status": "fail",
+      "actual_status": "fail",
+      "passed": true,
+      "evidence_summary": "file=SECURITY.md; missing_contact=true",
+      "failure_reason": null
+    },
+    {
+      "case_id": "ex-unknown-empty",
+      "control_id": "EX-SEC-01",
+      "expected_status": "warn",
+      "actual_status": "warn",
+      "passed": true,
+      "evidence_summary": "empty_file=SECURITY.md",
+      "failure_reason": null
+    },
+    {
+      "case_id": "upstream-testchecks-contract",
+      "control_id": "TCS-DOC-01",
+      "expected_status": "pass",
+      "actual_status": "pass",
+      "passed": true,
+      "evidence_summary": "file=README.md",
+      "failure_reason": null
+    }
+  ]
+}
